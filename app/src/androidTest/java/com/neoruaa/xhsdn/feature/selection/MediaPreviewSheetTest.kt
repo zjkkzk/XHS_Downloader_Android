@@ -67,7 +67,7 @@ import org.junit.runner.RunWith
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.symbol.toImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.Close
 import top.yukonga.miuix.kmp.icon.symbol.Download
 import top.yukonga.miuix.kmp.icon.symbol.SelectAll
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -233,7 +233,6 @@ class MediaPreviewSheetTest {
                             Box(
                                 Modifier.fillMaxSize()
                                     .background(MiuixTheme.colorScheme.surface)
-                                    .miuixBackdropSource(LocalMiuixComponentScope.current.pageBackdrop)
                             )
                             SelectiveDownloadSheet(state.value, onCancel = { state.value = MainUiState() }, onSave = { saveCalls.incrementAndGet() }, onToggleItem = { path ->
                                 val selection = state.value.selectiveDownload
@@ -380,7 +379,6 @@ class MediaPreviewSheetTest {
                             Box(
                                 Modifier.fillMaxSize()
                                     .background(MiuixTheme.colorScheme.surface)
-                                    .miuixBackdropSource(LocalMiuixComponentScope.current.pageBackdrop)
                             )
                             val density = LocalDensity.current
                             val scope = LocalMiuixComponentScope.current
@@ -397,7 +395,7 @@ class MediaPreviewSheetTest {
                                 title = stringResource(R.string.selective_download_title, 13, 13),
                                 startAction = {
                                     TopAppBarIconButton(
-                                        imageVector = remember { MiuixIcons.Symbol.Close1.toImageVector() },
+                                        imageVector = remember { MiuixIcons.Symbol.Close.toImageVector() },
                                         contentDescription = stringResource(R.string.cancel),
                                         onClick = { show.value = false },
                                         modifier = Modifier.onGloballyPositioned { closeCoordinates.set(it) }
