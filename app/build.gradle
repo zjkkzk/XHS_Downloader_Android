@@ -10,6 +10,7 @@ plugins {
 
 android {
     namespace = 'com.neoruaa.xhsdn'
+
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
@@ -24,24 +25,35 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    // 新增：设置不压缩的文件类型（dex 和 so 仅存储）
+    // 保留原有配置：DEX 和 SO 不进行 APK ZIP 压缩
     aaptOptions {
         noCompress 'dex', 'so'
     }
 
-    // 如果你以后要用正式签名，可以取消注释并配置
     buildTypes {
         release {
-            // 关键修改：改用 debug 签名，无需任何密钥文件
+            // 保留原有 Debug 签名
             signingConfig signingConfigs.debug
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            // 启用 R8 代码压缩、优化和混淆
+            minifyEnabled true
+
+            // 清理未使用的资源
+            shrinkResources true
+
+            // 使用 Android 优化型默认规则
+            proguardFiles(
+                getDefaultProguardFile('proguard-android-optimize.txt'),
+                'proguard-rules.pro'
+            )
         }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
     }
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -60,6 +72,7 @@ room3 {
 
 dependencies {
     def miuixVersion = '0.9.5-rc08'
+
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'androidx.activity:activity-compose:1.13.1'
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.11.1'
@@ -85,13 +98,16 @@ dependencies {
     implementation "top.yukonga.miuix.kmp:miuix-icons-symbol-android:$miuixVersion"
     implementation "top.yukonga.miuix.kmp:miuix-nav-android:$miuixVersion"
     implementation "top.yukonga.miuix.kmp:miuix-preference-android:$miuixVersion"
+
     implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0"
     implementation "io.github.kyant0:capsule:2.1.4"
 
     implementation 'com.squareup.okhttp3:okhttp:5.5.1'
+
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20261213'
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0'
+
     androidTestImplementation 'androidx.room3:room3-testing:3.0.3'
     androidTestImplementation 'androidx.test:core-ktx:1.7.0'
     androidTestImplementation 'androidx.test.ext:junit:1.3.0'
